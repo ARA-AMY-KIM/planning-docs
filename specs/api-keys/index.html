@@ -28,7 +28,8 @@ button{cursor:pointer;background:none;border:none}
 .gnb{height:56px;border-bottom:1px solid var(--g100);display:flex;align-items:center;gap:20px;padding:12px 264px;background:#fff}
 .logo{width:215px;flex-shrink:0;display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;line-height:24px;color:var(--g700)}
 .logo-mark{background:var(--blue-500);color:#fff;font-size:11px;padding:3px 8px;border-radius:4px}
-.menu{display:flex;gap:20px;flex:1}.menu span{padding:6px 12px;border-radius:8px;font-weight:600}
+.menu{display:flex;gap:20px;flex:1}.menu span{padding:6px 12px;border-radius:8px;font-weight:600;white-space:nowrap}
+#tab-mockup .tbl th,#tab-mockup .tbl td{white-space:nowrap}#tab-mockup .tbl td.wrap{white-space:normal;word-break:keep-all;min-width:90px}
 .gnb-ic{color:var(--g900);font-size:13px}
 .page{padding:28px 264px 80px}
 .crumb{color:var(--g300)}
@@ -65,7 +66,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--g25)}
 .bd{display:inline-block;padding:2px 8px;border-radius:4px;font-size:13px;white-space:nowrap}
 .bd.on{background:var(--green-50);color:var(--green-600)}.bd.exp{background:var(--purple-50);color:var(--purple-600)}.bd.warn{background:var(--red-50);color:var(--red-500)}.bd.prev{background:var(--orange-50);color:var(--orange-700)}.bd.gray{background:var(--g50);color:var(--g500)}
 .sub{font-size:12px;line-height:16px;color:var(--g500);font-family:Pretendard,system-ui,sans-serif;letter-spacing:-.2px}
-.sub.o{color:#C2410C}
+.sub.o{color:#C2410C}.sub.mono{font-family:ui-monospace,Menlo,Consolas,monospace;margin-top:2px}
 .card{border:1px solid var(--g100);border-radius:12px;margin-bottom:20px;background:#fff;position:relative}
 .card-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--g100)}
 .card-h h3{font-size:16px;line-height:24px;font-weight:700}.card-h p{color:var(--g500);font-size:13px;margin-top:2px}
@@ -141,7 +142,6 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--g25)}
   <header class="gnb">
     <div class="logo"><span class="logo-mark">OXC</span>CRM Admin</div>
     <nav class="menu"><span>업체 관리</span><span>상품 관리</span><span>정책 관리</span><span>운영 관리</span><span>개발 설정</span><span>어드민 운영</span><span>비즈터널 운영</span></nav>
-    <span class="gnb-ic">☆&nbsp;&nbsp;👤</span>
   </header>
 
   <!-- 목록 -->
@@ -155,7 +155,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--g25)}
       <button class="btn l pri" data-open="m-issue">+ API Key 발급</button>
     </div>
     <p class="cnt">총 <b id="cnt">0</b>건</p>
-    <table class="tbl"><thead><tr><th>소유자명</th><th>소유자키</th><th>설명</th><th>API Key</th><th>허용 IP</th><th>발급일시</th><th>만료일시</th><th>상태</th><th>관리</th></tr></thead><tbody id="rows"></tbody></table>
+    <table class="tbl"><thead><tr><th>소유자</th><th>설명</th><th>API Key</th><th>허용 IP</th><th>발급일</th><th>만료일</th><th>상태</th><th>관리</th></tr></thead><tbody id="rows"></tbody></table>
   </main>
 
   <!-- 상세 -->
@@ -210,6 +210,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--g25)}
   <div class="mb">
     <div class="kv"><span>소유자명</span><span id="ok-name"></span><span>소유자키</span><span class="mono" id="ok-owner"></span><span>만료일시</span><span id="ok-exp"></span></div>
     <div class="field"><label>API Key</label><div class="keyrow"><input class="inp mono" id="ok-key" readonly><button class="btn l" data-copy="ok-key">복사</button></div></div>
+    <div class="box warn"><b>이 창을 닫으면 API Key 전체 값을 다시 볼 수 없습니다</b>지금 복사해 연동 서버에 등록해 주세요. 이후 목록·상세에서는 마스킹된 값만 보이고, 마스킹 해제·복사는 할 수 없습니다.</div>
     <div class="box info"><b>허용 IP를 등록해야 호출할 수 있습니다</b>허용 IP가 없는 API Key는 모든 호출이 차단됩니다. 상세 화면에서 호출할 서버·사무실의 IP를 등록해 주세요.</div>
   </div>
   <div class="mf"><button class="btn" data-close>닫기</button><button class="btn pri" id="b-goip">허용 IP 등록하러 가기</button></div>
@@ -241,7 +242,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--g25)}
 </div></div>
 <div class="ov" id="m-rotok"><div class="modal">
   <div class="mh">새 API Key가 발급되었습니다<button data-close>✕</button></div>
-  <div class="mb"><div class="field"><label>새 API Key</label><div class="keyrow"><input class="inp mono" id="rot-key" readonly><button class="btn l" data-copy="rot-key">복사</button></div></div><div class="kv"><span>만료 예정 일시</span><span id="rot-exp"></span></div></div>
+  <div class="mb"><div class="field"><label>새 API Key</label><div class="keyrow"><input class="inp mono" id="rot-key" readonly><button class="btn l" data-copy="rot-key">복사</button></div></div><div class="box warn"><b>이 창을 닫으면 API Key 전체 값을 다시 볼 수 없습니다</b>지금 복사해 연동 서버에 등록해 주세요. 이후 목록·상세에서는 마스킹된 값만 보이고, 마스킹 해제·복사는 할 수 없습니다.</div><div class="kv"><span>이전 키 만료 예정 일시</span><span id="rot-exp"></span></div></div>
   <div class="mf"><button class="btn pri" data-close>확인</button></div>
 </div></div>
 <div class="ov" id="m-prev"><div class="modal">
@@ -269,7 +270,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--g25)}
   <h4>화면 구성</h4>
   <table class="st"><thead><tr><th>화면</th><th>구성</th></tr></thead><tbody>
     <tr><td>목록</td><td>상태 필터, 검색, [+ API Key 발급], 목록 테이블</td></tr>
-    <tr><td>발급 모달 / 발급 완료 모달</td><td>소유자명·소유자키·만료일시·설명 입력 → 발급된 키 값 표시, 허용 IP 등록 안내</td></tr>
+    <tr><td>발급 모달 / 발급 완료 모달</td><td>소유자명·소유자키·만료일시·설명 입력 → 발급된 키 전체 값 표시(이 모달에서만, 이후 마스킹), 허용 IP 등록 안내</td></tr>
     <tr><td>상세 — 기본 정보</td><td>소유자명·만료일시·설명 수정, 소유자키 조회 전용</td></tr>
     <tr><td>상세 — API Key</td><td>기본 키 / 만료 예정 키(교체 후 24시간), [키 교체], 만료 예정 키 [즉시 만료], 만료된 키 이력</td></tr>
     <tr><td>상세 — 허용 IP</td><td>IP 목록, 추가·수정 모달, 삭제 확인 모달(일반 / 마지막 IP)</td></tr>
@@ -296,11 +297,10 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--g25)}
         <div class="actions"><div class="l" style="position:relative"><span class="sel" style="width:110px;color:var(--g300)">상태 ▾</span><span class="inp" style="width:220px;color:var(--g300)">소유자명, 소유자키, 설명 검색</span><i class="m" style="left:94px;top:-10px">1</i><i class="m" style="left:310px;top:-10px">2</i></div><span style="position:relative"><button class="btn l pri">+ API Key 발급</button><i class="m" style="right:-8px;top:-10px">3</i></span></div>
         <p class="cnt">총 <b>4</b>건</p>
         <div style="position:relative">
-        <i class="m" style="left:96px;top:-8px">4</i><i class="m" style="left:300px;top:-8px">5</i><i class="m" style="left:388px;top:-8px">6</i>
-        <table class="tbl"><thead><tr><th>소유자명</th><th>소유자키</th><th>API Key</th><th>허용 IP</th><th>상태</th><th>관리</th></tr></thead><tbody>
-          <tr><td>CRM</td><td class="mono">CRM_SERVER</td><td class="mono">3f9a1c····b07e <button class="btn s">복사</button><div class="sub o">만료 예정 키 있음 · 12-10 09:30 만료</div></td><td>3개</td><td><span class="bd on">활성</span></td><td><button class="link">상세</button></td></tr>
-          <tr><td>QA 테스트</td><td class="mono">QA_TEST</td><td class="mono">c07b55····e2d1 <button class="btn s">복사</button></td><td><span class="bd warn">미설정</span></td><td><span class="bd on">활성</span></td><td><button class="link">상세</button></td></tr>
-          <tr class="off"><td>구 연동</td><td class="mono">LEGACY</td><td class="mono">-</td><td>-</td><td><span class="bd exp">만료</span></td><td><button class="link">상세</button></td></tr>
+        <table class="tbl"><thead><tr><th style="position:relative">소유자<i class="m mi">4</i></th><th style="position:relative">API Key<i class="m mi">5</i></th><th style="position:relative">허용 IP<i class="m mi">6</i></th><th>상태</th><th>관리</th></tr></thead><tbody>
+          <tr><td>CRM<div class="sub mono">CRM_SERVER</div></td><td class="mono">3f9a1c····b07e<div class="sub o">만료 예정 키 있음 · 12-10 09:30 만료</div></td><td>3개</td><td><span class="bd on">활성</span></td><td><button class="link">상세</button></td></tr>
+          <tr><td>QA 테스트<div class="sub mono">QA_TEST</div></td><td class="mono">c07b55····e2d1</td><td><span class="bd warn">미설정</span></td><td><span class="bd on">활성</span></td><td><button class="link">상세</button></td></tr>
+          <tr class="off"><td>구 연동<div class="sub mono">LEGACY</div></td><td class="mono">-</td><td>-</td><td><span class="bd exp">만료</span></td><td><button class="link">상세</button></td></tr>
         </tbody></table></div>
         <p class="help" style="margin-top:8px">설명·발급일시·만료일시 컬럼은 프레임에서 생략</p>
       </div>
@@ -309,10 +309,10 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--g25)}
       <tr><td><i class="m">1</i></td><td>상태 필터</td><td>전체(기본) / 활성 / 만료. 상태는 만료일시로 산출: 지나면 만료, 아니면 활성</td></tr>
       <tr><td><i class="m">2</i></td><td>검색</td><td>소유자명·소유자키·설명 부분 일치. 2글자 이상 입력 후 Enter 시 검색</td></tr>
       <tr><td><i class="m">3</i></td><td>[+ API Key 발급]</td><td>02 발급 모달 열기</td></tr>
-      <tr><td><i class="m">4</i></td><td>소유자키</td><td>발급 시 입력한 불변 고유 식별자. 목록은 소유자키당 1행</td></tr>
-      <tr><td><i class="m">5</i></td><td>API Key</td><td>기본 키. 앞 6자리····뒤 4자리 + [복사] (토스트 "API Key를 복사했습니다."). 교체 후 만료 예정 키가 유효하면 아래에 "만료 예정 키 있음 · MM-DD HH:mm 만료". 만료 키 "-"</td></tr>
+      <tr><td><i class="m">4</i></td><td>소유자</td><td>소유자명 + 아래 줄에 소유자키(회색). 소유자키는 발급 시 입력한 불변 고유 식별자. 목록은 소유자키당 1행</td></tr>
+      <tr><td><i class="m">5</i></td><td>API Key</td><td>기본 키. 앞 6자리····뒤 4자리로 마스킹, 해제·복사 불가. 교체 후 만료 예정 키가 유효하면 아래에 "만료 예정 키 있음 · MM-DD HH:mm 만료". 만료 키 "-"</td></tr>
       <tr><td><i class="m">6</i></td><td>허용 IP</td><td>등록된 IP 수 "N개". 0개는 빨간 배지 "미설정"(모든 호출 차단 상태). 만료 키 "-"</td></tr>
-      <tr><td>-</td><td>컬럼</td><td>소유자명 / 소유자키 / 설명 / API Key / 허용 IP / 발급일시 / 만료일시 / 상태 / 관리([상세])</td></tr>
+      <tr><td>-</td><td>컬럼</td><td>소유자(소유자명·소유자키) / 설명 / API Key / 허용 IP / 발급일 / 만료일 / 상태 / 관리([상세]). 발급일·만료일은 날짜만(YYYY-MM-DD), 시각은 상세에서 확인. 설명만 줄바꿈, 나머지 컬럼은 한 줄</td></tr>
       <tr><td>-</td><td>정렬</td><td>활성 먼저, 그 안에서 발급일시 내림차순. 만료 키는 회색 행</td></tr>
       <tr><td>-</td><td>행 클릭 / [상세]</td><td>04 상세 페이지 이동</td></tr>
       <tr><td>-</td><td>빈 목록</td><td>"발급된 API Key가 없습니다."</td></tr>
@@ -343,6 +343,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--g25)}
         <div class="mb">
           <div class="kv"><span>소유자명</span><span>QA 테스트</span><span>소유자키</span><span class="mono">QA_TEST</span><span>만료일시</span><span>2029-12-09 14:02</span></div>
           <div class="field" style="position:relative"><i class="m" style="left:-14px;top:-4px">6</i><label>API Key</label><div class="keyrow"><input class="inp mono" readonly value="c07b55a91f3e2d1"><button class="btn l">복사</button></div></div>
+          <div class="box warn"><b>이 창을 닫으면 API Key 전체 값을 다시 볼 수 없습니다</b>지금 복사해 연동 서버에 등록해 주세요. 이후 목록·상세에서는 마스킹된 값만 보이고, 마스킹 해제·복사는 할 수 없습니다.</div>
           <div class="box info"><b>허용 IP를 등록해야 호출할 수 있습니다</b>허용 IP가 없는 API Key는 모든 호출이 차단됩니다. 상세 화면에서 호출할 서버·사무실의 IP를 등록해 주세요.</div>
         </div>
         <div class="mf" style="position:relative"><i class="m" style="right:-8px;top:-8px">7</i><button class="btn">닫기</button><button class="btn pri">허용 IP 등록하러 가기</button></div>
@@ -354,7 +355,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--g25)}
       <tr><td><i class="m">3</i></td><td>만료일시</td><td>현재 이후만 선택. 비우면 발급일로부터 3년 후 <span class="q">— 3년으로 확정. DB 기본값(9999-12-31)은 BE 정리 필요</span></td></tr>
       <tr><td><i class="m">4</i></td><td>설명</td><td>선택, 최대 50자</td></tr>
       <tr><td><i class="m">5</i></td><td>[취소] [발급]</td><td>[발급]: 필수값 누락 시 해당 필드 인라인 오류. 성공 시 발급 완료 모달로 전환 + 목록 갱신. 실패 시 토스트(red) "API Key 발급에 실패했습니다. 다시 시도해 주세요." + 모달 유지. 오버레이 클릭으로 닫히지 않음(입력 유실 방지)</td></tr>
-      <tr><td><i class="m">6</i></td><td>API Key</td><td>영문 소문자·숫자 15자리, 시스템 생성. 상세에서 다시 확인 가능. 허용 IP는 발급 모달에서 받지 않음 → 발급 직후는 허용 IP 0개(전체 차단) 상태</td></tr>
+      <tr><td><i class="m">6</i></td><td>API Key</td><td>영문 소문자·숫자 15자리, 시스템 생성. 전체 값과 [복사](토스트 "API Key를 복사했습니다.")는 이 모달에서만 제공. 닫으면 다시 볼 수 없음(목록·상세는 마스킹, 해제·복사 불가) → 경고 박스 노출, 바깥 영역 클릭으로 닫히지 않음. 허용 IP는 발급 모달에서 받지 않음 → 발급 직후는 허용 IP 0개(전체 차단) 상태</td></tr>
       <tr><td><i class="m">7</i></td><td>[닫기] [허용 IP 등록하러 가기]</td><td>[닫기]: 목록 유지. [허용 IP 등록하러 가기]: 04 상세 이동</td></tr>
     </tbody></table>
   </div>
@@ -401,8 +402,8 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--g25)}
         <div class="card" style="margin:0">
           <div class="card-h"><div><h3>API Key</h3><p>[키 교체] 시 새 키가 발급되고, 만료 예정 키는 24시간 후 자동 만료됩니다.</p></div><span style="position:relative"><button class="btn opri" disabled>키 교체</button><i class="m" style="right:-8px;top:-10px">1</i></span></div>
           <table class="tbl"><thead><tr><th>구분</th><th>API Key</th><th>발급일시</th><th>만료 예정</th><th>관리</th></tr></thead><tbody>
-            <tr><td><span class="bd on">기본 키</span></td><td class="mono">3f9a1c4d82eb07e <button class="btn s">복사</button></td><td>2026-12-09 09:30</td><td>-</td><td></td></tr>
-            <tr><td style="position:relative"><i class="m" style="left:6px;top:4px">2</i><span class="bd prev">만료 예정 키</span></td><td class="mono">a81f0c2e94d3b55 <button class="btn s">복사</button></td><td>2026-12-08 10:12</td><td>2026-12-10 09:30</td><td style="position:relative"><button class="btn s odng">즉시 만료</button><i class="m" style="right:4px;top:4px">3</i></td></tr>
+            <tr><td><span class="bd on">기본 키</span></td><td class="mono">3f9a1c····b07e</td><td>2026-12-09 09:30</td><td>-</td><td></td></tr>
+            <tr><td style="position:relative"><i class="m" style="left:6px;top:4px">2</i><span class="bd prev">만료 예정 키</span></td><td class="mono">a81f0c····3b55</td><td>2026-12-08 10:12</td><td>2026-12-10 09:30</td><td style="position:relative"><button class="btn s odng">즉시 만료</button><i class="m" style="right:4px;top:4px">3</i></td></tr>
           </tbody></table>
           <div style="padding:12px 20px;border-top:1px solid var(--g100);position:relative"><button class="link" style="border:0">만료된 키 2건 접기 ▴</button><i class="m" style="left:150px;top:10px">7</i></div>
           <table class="tbl"><thead><tr><th>API Key</th><th>발급일시</th><th>만료일시</th><th>만료 사유</th></tr></thead><tbody>
@@ -420,7 +421,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--g25)}
         </div>
         <div class="modal"><i class="m" style="left:-8px;top:-8px">5</i>
           <div class="mh">새 API Key가 발급되었습니다<button>✕</button></div>
-          <div class="mb"><div class="field"><label>새 API Key</label><div class="keyrow"><input class="inp mono" readonly value="3f9a1c4d82eb07e"><button class="btn l">복사</button></div></div><div class="kv"><span>만료 예정 일시</span><span>2026-12-10 09:30 (24시간 후)</span></div></div>
+          <div class="mb"><div class="field"><label>새 API Key</label><div class="keyrow"><input class="inp mono" readonly value="3f9a1c4d82eb07e"><button class="btn l">복사</button></div></div><div class="box warn"><b>이 창을 닫으면 API Key 전체 값을 다시 볼 수 없습니다</b>지금 복사해 연동 서버에 등록해 주세요. 이후 목록·상세에서는 마스킹된 값만 보이고, 마스킹 해제·복사는 할 수 없습니다.</div><div class="kv"><span>이전 키 만료 예정 일시</span><span>2026-12-10 09:30 (24시간 후)</span></div></div>
           <div class="mf"><button class="btn pri">확인</button></div>
         </div>
       </div>
@@ -432,12 +433,12 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--g25)}
       </div></div>
     </div>
     <table class="dt"><thead><tr><th>No</th><th>항목</th><th>정의</th></tr></thead><tbody>
-      <tr><td>-</td><td>API Key 카드</td><td>기본 키 1개 + (교체 후 24시간 동안) 만료 예정 키 1개. 두 키 모두 호출 가능. 허용 IP는 소유자키 단위라 두 키에 똑같이 적용. 만료 예정 키가 만료되면 아래 '만료된 키' 이력으로 이동</td></tr>
+      <tr><td>-</td><td>API Key 카드</td><td>기본 키 1개 + (교체 후 24시간 동안) 만료 예정 키 1개. 두 키 모두 호출 가능. 키 값은 앞 6자리····뒤 4자리로 마스킹, 해제·복사 불가(전체 값은 발급·교체 완료 모달에서만 확인). 허용 IP는 소유자키 단위라 두 키에 똑같이 적용. 만료 예정 키가 만료되면 아래 '만료된 키' 이력으로 이동</td></tr>
       <tr><td><i class="m">1</i></td><td>[키 교체]</td><td>4 교체 확인 모달 열기. 만료 예정 키가 아직 유효하면 비활성 + 툴팁 "만료 예정 키가 만료된 뒤 다시 교체할 수 있습니다. 급하면 만료 예정 키를 즉시 만료해 주세요." 24시간 안 재교체는 불가</td></tr>
       <tr><td><i class="m">2</i></td><td>만료 예정 키</td><td>배지 "만료 예정 키"(orange). 만료일시 칸에 만료 예정 일시(교체 시각 + 24시간) 표시. 남은 시간 카운트는 노출하지 않음</td></tr>
       <tr><td><i class="m">3</i></td><td>[즉시 만료]</td><td>6 모달 열기. 24시간을 기다리지 않고 만료 예정 키만 바로 만료(키 유출 대응)</td></tr>
       <tr><td><i class="m">4</i></td><td>교체 확인</td><td>[교체] 즉시 새 키 발급 + 만료 예정 키 만료 예정 = 교체 시각 + 24시간. 별도 승격·삭제 단계 없음. 실패 시 토스트(red) "API Key 교체에 실패했습니다. 다시 시도해 주세요." + 모달 유지</td></tr>
-      <tr><td><i class="m">5</i></td><td>교체 완료</td><td>새 키 값 + [복사]. [확인] 시 카드 갱신(기본 키·만료 예정 키 2행)</td></tr>
+      <tr><td><i class="m">5</i></td><td>교체 완료</td><td>새 키 전체 값 + [복사]. 발급 완료 모달과 같은 경고 박스, 바깥 영역 클릭으로 닫히지 않음. 닫으면 다시 볼 수 없음. [확인] 시 카드 갱신(기본 키·만료 예정 키 2행)</td></tr>
       <tr><td><i class="m">6</i></td><td>만료 예정 키 즉시 만료</td><td>[만료] 즉시 만료 예정 키만 만료. 토스트(green) "만료 예정 키가 만료되었습니다." 이후 [키 교체] 다시 활성</td></tr>
       <tr><td><i class="m">7</i></td><td>만료된 키 이력</td><td>만료된 키를 지우지 않고 이력으로 보존. 기본은 접힘, "만료된 키 N건 보기"로 펼침(0건이면 미노출). 컬럼: API Key(앞 6자리····뒤 4자리, 복사 없음) / 발급일시 / 만료일시 / 만료 사유. 최근 만료 순<br>만료 사유 3종<br>· 교체 후 자동 만료(시스템): [키 교체] 후 24시간 경과<br>· 유효기간 만료(시스템): 만료일시 도래<br>· 관리자 만료: [즉시 만료] 또는 [만료하기]로 수동 만료. 처리자는 감사로그(PNB-2392)로 확인 <span class="q">— 이력 보존·사유 저장은 BE 신규 필요</span></td></tr>
     </tbody></table>
@@ -548,7 +549,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--g25)}
   const H=3600e3;
   let id=4;
   const keys=[
-    {id:1,name:'CRM',owner:'CRM_SERVER',desc:'CRM 서버 상품 조회',key:'3f9a1c4d82eb07e',issued:new Date(now()-2*H),exp:new Date('2029-12-08T10:12'),prev:{key:'a81f0c2e94d3b55',issued:new Date('2026-12-08T10:12'),expAt:new Date(+now()+22*H)},hist:[{key:'71d0e9b2c4a6f38',issued:new Date('2026-06-02T11:00'),exp:new Date('2026-12-08T10:12'),reason:'교체 후 자동 만료'},{key:'0be4c19d7a2f5e6',issued:new Date('2026-01-12T09:00'),exp:new Date('2026-06-02T11:05'),reason:'관리자 만료'}],ips:[{ip:'198.51.100.21',memo:'구 사무실 회선',at:new Date('2023-11-20T09:00')},{ip:'203.0.113.10',memo:'CRM 운영 서버 #1',at:new Date('2026-12-08T10:20')},{ip:'203.0.113.11',memo:'CRM 운영 서버 #2',at:new Date('2026-12-08T10:20')},{ip:'198.51.100.20',memo:'삼원타워 19층 메인회선',at:new Date('2026-12-08T10:22')}]},
+    {id:1,name:'CRM',owner:'CRM_SERVER',desc:'CRM 서버 상품 조회',key:'3f9a1c4d82eb07e',issued:new Date(now()-2*H),exp:new Date('2029-12-08T10:12'),prev:{key:'a81f0c2e94d3b55',issued:new Date('2026-09-01T10:00'),expAt:new Date(+now()+22*H)},hist:[{key:'71d0e9b2c4a6f38',issued:new Date('2026-06-02T11:05'),exp:new Date('2026-09-02T10:00'),reason:'교체 후 자동 만료'},{key:'0be4c19d7a2f5e6',issued:new Date('2026-01-12T09:00'),exp:new Date('2026-06-02T11:05'),reason:'관리자 만료'}],ips:[{ip:'198.51.100.21',memo:'구 사무실 회선',at:new Date('2023-11-20T09:00')},{ip:'203.0.113.10',memo:'CRM 운영 서버 #1',at:new Date('2026-12-08T10:20')},{ip:'203.0.113.11',memo:'CRM 운영 서버 #2',at:new Date('2026-12-08T10:20')},{ip:'198.51.100.20',memo:'삼원타워 19층 메인회선',at:new Date('2026-12-08T10:22')}]},
     {id:2,name:'플랫폼',owner:'PLATFORM',desc:'아정당 플랫폼 상품 연동',key:'8e21d4b6a07c5c9a'.slice(0,15),issued:new Date('2026-12-08T10:15'),exp:new Date('2029-12-08T10:15'),prev:null,hist:[],ips:[{ip:'203.0.113.40',memo:'플랫폼 API 서버',at:new Date('2026-12-08T10:30')},{ip:'203.0.113.41',memo:'플랫폼 배치 서버',at:new Date('2026-12-08T10:30')}]},
     {id:3,name:'QA 테스트',owner:'QA_TEST',desc:'',key:'c07b55a91f3e2d1',issued:new Date('2026-12-09T14:02'),exp:new Date('2026-12-31T23:59'),prev:null,hist:[],ips:[]},
     {id:4,name:'구 연동',owner:'LEGACY',desc:'',key:'5d8e0f1a2b3c4d5',issued:new Date('2026-01-12T09:00'),exp:new Date('2026-11-30T18:00'),prev:null,hist:[],ips:[{ip:'203.0.113.99',memo:'구 연동 서버',at:new Date('2026-01-12T09:10')}]}
@@ -571,7 +572,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--g25)}
     const cp=e.target.closest('[data-copy]');if(cp){toast('API Key를 복사했습니다.','info');}
     const g=e.target.closest('[data-go]');if(g)showList();
   });
-  $$('.ov').forEach(ov=>ov.addEventListener('click',e=>{if(e.target===ov&&!['m-issue','m-ip'].includes(ov.id))ov.classList.remove('on');}));
+  $$('.ov').forEach(ov=>ov.addEventListener('click',e=>{if(e.target===ov&&!['m-issue','m-ip','m-issued','m-rotok'].includes(ov.id))ov.classList.remove('on');}));
   document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.ov.on').forEach(o=>o.classList.remove('on'));});
   const counter=(inp,lab,max)=>{const f=()=>$(lab).textContent=`${$(inp).value.length} / ${max}`;$(inp).addEventListener('input',f);return f;};
 
@@ -581,7 +582,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--g25)}
     let list=keys.filter(k=>(!st||(st==='exp')===expired(k))&&(!q||[k.name,k.owner,k.desc].join(' ').toLowerCase().includes(q)));
     list.sort((a,b)=>(expired(a)-expired(b))||(b.issued-a.issued));
     $('#cnt').textContent=list.length;
-    $('#rows').innerHTML=list.length?list.map(k=>{const ex=expired(k);return `<tr class="click ${ex?'off':''}" data-id="${k.id}"><td>${esc(k.name)}</td><td class="mono">${esc(k.owner)}</td><td>${esc(k.desc)||'-'}</td><td class="mono">${ex?'-':esc(mask(k.key))+' <button class="btn s" data-copy="1">복사</button>'}${!ex&&prevOn(k)?`<div class="sub o">만료 예정 키 있음 · ${esc(fmt(k.prev.expAt).slice(5))} 만료</div>`:''}</td><td>${ex?'-':liveN(k)?liveN(k)+'개':'<span class="bd warn">미설정</span>'}</td><td>${esc(fmt(k.issued))}</td><td>${esc(fmt(k.exp))}</td><td>${ex?'<span class="bd exp">만료</span>':'<span class="bd on">활성</span>'}</td><td><button class="link">상세</button></td></tr>`;}).join(''):`<tr><td colspan="9" style="text-align:center;color:var(--g500)">${q||st?'검색 결과가 없습니다.':'발급된 API Key가 없습니다.'}</td></tr>`;
+    $('#rows').innerHTML=list.length?list.map(k=>{const ex=expired(k);return `<tr class="click ${ex?'off':''}" data-id="${k.id}"><td>${esc(k.name)}<div class="sub mono">${esc(k.owner)}</div></td><td class="wrap">${esc(k.desc)||'-'}</td><td class="mono">${ex?'-':esc(mask(k.key))}${!ex&&prevOn(k)?`<div class="sub o">만료 예정 키 있음 · ${esc(fmt(k.prev.expAt).slice(5))} 만료</div>`:''}</td><td>${ex?'-':liveN(k)?liveN(k)+'개':'<span class="bd warn">미설정</span>'}</td><td>${esc(fmt(k.issued).slice(0,10))}</td><td>${esc(fmt(k.exp).slice(0,10))}</td><td>${ex?'<span class="bd exp">만료</span>':'<span class="bd on">활성</span>'}</td><td><button class="link">상세</button></td></tr>`;}).join(''):`<tr><td colspan="8" style="text-align:center;color:var(--g500)">${q||st?'검색 결과가 없습니다.':'발급된 API Key가 없습니다.'}</td></tr>`;
   }
   $('#f-st').addEventListener('change',renderList);$('#f-q').addEventListener('keydown',e=>{if(e.key==='Enter'&&$('#f-q').value.trim().length!==1)renderList();});$('#f-q').addEventListener('input',()=>{if(!$('#f-q').value)renderList();});
   $('#rows').addEventListener('click',e=>{if(e.target.closest('[data-copy]'))return;const tr=e.target.closest('tr[data-id]');if(tr)showDetail(+tr.dataset.id);});
@@ -622,8 +623,8 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--g25)}
     if(k.prev&&k.prev.expAt<=now()){k.hist.unshift({key:k.prev.key,issued:k.prev.issued,exp:k.prev.expAt,reason:'교체 후 자동 만료'});k.prev=null;}
     const po=!ex&&prevOn(k);
     $('#k-rows').innerHTML=ex?`<tr><td colspan="5" style="color:var(--g500)">사용 가능한 키가 없습니다. 아래 만료된 키 이력을 확인해 주세요.</td></tr>`:
-      `<tr><td><span class="bd on">기본 키</span></td><td class="mono">${esc(k.key)} <button class="btn s" data-copy="1">복사</button></td><td>${esc(fmt(k.issued))}</td><td>-</td><td></td></tr>`+
-      (po?`<tr><td><span class="bd prev">만료 예정 키</span></td><td class="mono">${esc(k.prev.key)} <button class="btn s" data-copy="1">복사</button></td><td>${esc(fmt(k.prev.issued))}</td><td>${esc(fmt(k.prev.expAt))}</td><td><button class="btn s odng" id="b-prev">즉시 만료</button></td></tr>`:'');
+      `<tr><td><span class="bd on">기본 키</span></td><td class="mono">${esc(mask(k.key))}</td><td>${esc(fmt(k.issued))}</td><td>-</td><td></td></tr>`+
+      (po?`<tr><td><span class="bd prev">만료 예정 키</span></td><td class="mono">${esc(mask(k.prev.key))}</td><td>${esc(fmt(k.prev.issued))}</td><td>${esc(fmt(k.prev.expAt))}</td><td><button class="btn s odng" id="b-prev">즉시 만료</button></td></tr>`:'');
     $('#b-rot').disabled=ex||po;
     $('#h-n').textContent=k.hist.length;$('#b-hist').parentElement.hidden=!k.hist.length;$('#h-rows').innerHTML=k.hist.map(h=>`<tr class="off"><td class="mono">${esc(mask(h.key))}</td><td>${esc(fmt(h.issued))}</td><td>${esc(fmt(h.exp))}</td><td>${esc(h.reason)}</td></tr>`).join('');
     if(po)$('#rot-tip').dataset.tip='만료 예정 키가 만료된 뒤 다시 교체할 수 있습니다. 급하면 만료 예정 키를 즉시 만료해 주세요.';else delete $('#rot-tip').dataset.tip;
