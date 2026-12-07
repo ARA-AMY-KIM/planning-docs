@@ -197,6 +197,49 @@
   <h2>2. AS-IS</h2>
   <div class="h2d">현재 동작 (C.Bot 코드 확인 기준)</div>
 
+  <h3>2.1 무슨 일이 있었나 — 7/23 Z8 사전예약</h3>
+  <figure style="color:#131314">
+    <svg viewBox="0 0 840 250" role="img" aria-label="AS-IS: 옵션을 삭제하면 is_use만 0이 되고 행이 남으며, 재등록 시 새 SN이 생겨 같은 상품의 SN이 두 개가 된다">
+      <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g font-size="14" font-weight="700" fill="currentColor">
+        <text x="20" y="28">① 사전예약 등록</text>
+        <text x="310" y="28">② 512GB 삭제</text>
+        <text x="600" y="28">③ 같은 조합 재등록</text>
+      </g>
+      <g font-size="12" fill="#767676">
+        <text x="20" y="48">256 · 512GB 함께 등록</text>
+        <text x="310" y="48">더블스토리지로 512 판매 중단</text>
+        <text x="600" y="48">정식판매 등으로 다시 등록</text>
+      </g>
+      <!-- col1 -->
+      <rect x="20" y="64" width="220" height="56" rx="4" fill="#fff" stroke="currentColor"/>
+      <text x="32" y="88" font-size="12.5" font-weight="700" fill="currentColor">SN 1001 · SKT · 512GB</text>
+      <text x="32" y="108" font-size="12" fill="#4a4a4a">is_use = 1   is_delete = 0</text>
+      <!-- arrow -->
+      <line x1="246" y1="92" x2="304" y2="92" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/>
+      <text x="275" y="82" font-size="11" text-anchor="middle" fill="#4a4a4a">삭제 클릭</text>
+      <!-- col2 -->
+      <rect x="310" y="64" width="220" height="56" rx="4" fill="#f0f0f0" stroke="#999" stroke-dasharray="4 3"/>
+      <text x="322" y="88" font-size="12.5" font-weight="700" fill="#767676">SN 1001 · SKT · 512GB</text>
+      <text x="322" y="108" font-size="12" fill="#4a4a4a"><tspan fill="#b85c00" font-weight="700">is_use = 0</tspan>   is_delete = 0</text>
+      <text x="310" y="142" font-size="12" fill="#b85c00">행은 그대로 남고 is_delete는 안 쓰임</text>
+      <!-- arrow -->
+      <line x1="536" y1="92" x2="594" y2="92" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/>
+      <text x="565" y="82" font-size="11" text-anchor="middle" fill="#4a4a4a">재등록</text>
+      <!-- col3 -->
+      <rect x="600" y="64" width="220" height="56" rx="4" fill="#f0f0f0" stroke="#999" stroke-dasharray="4 3"/>
+      <text x="612" y="88" font-size="12.5" font-weight="700" fill="#767676">SN 1001 · SKT · 512GB</text>
+      <text x="612" y="108" font-size="12" fill="#4a4a4a">is_use = 0  (남아 있음)</text>
+      <rect x="600" y="132" width="220" height="56" rx="4" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+      <text x="612" y="156" font-size="12.5" font-weight="700" fill="#c0392b">SN 2001 · SKT · 512GB</text>
+      <text x="612" y="176" font-size="12" fill="#4a4a4a">is_use = 1  ← 새 SN 발급</text>
+      <text x="710" y="216" font-size="13" font-weight="700" fill="#c0392b" text-anchor="middle">같은 상품인데 SN이 두 개</text>
+    </svg>
+    <figcaption>삭제는 사실상 "미사용"이고, 재등록은 기존 행을 찾지 않고 새 행을 만듭니다. (SN 번호는 설명용 예시)</figcaption>
+  </figure>
+
+  <h3>2.2 현재 동작</h3>
+
   <table class="t">
     <thead><tr><th style="width:180px">항목</th><th>현재</th><th style="width:70px">근거</th></tr></thead>
     <tbody>
@@ -433,6 +476,7 @@
       <tr><td>2026.11.24</td><td>최초 작성. 옵션 삭제 제거 + 옵션 상태 도입, 판매 여부 → 사용 여부, SN 점유 정책, 노출 범위 삭제</td><td>김아라 (AI)</td></tr>
       <tr><td>2026.12.07</td><td>현업 의견 반영: 옵션 상태 4종 → 판매중/판매중지 2종, 색상별 상태 없음, 셀프가입 노출은 플랫폼BO 관리. 통신사 복사·저장 전 행 [추가 취소]·저장 확인 모달·모델명 필수·옵션 순서 드래그 추가. AS-IS를 코드 확인 기준으로 정정. 목업 탭 교체</td><td>김아라 (AI)</td></tr>
       <tr><td>2026.12.07</td><td>통신사 복사 모달 안내 문구를 한 문장으로 축약</td><td>김아라 (AI)</td></tr>
+      <tr><td>2026.12.07</td><td>AS-IS에 7/23 사례 도식(삭제 → 재등록 시 SN 2개) 추가</td><td>김아라 (AI)</td></tr>
     </tbody>
   </table>
 
